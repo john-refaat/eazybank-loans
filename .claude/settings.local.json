@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__idea__search_file",
+      "mcp__idea__lint_files",
+      "Bash(./mvnw -q -o test)",
+      "Read(//home/john/.m2/repository/io/swagger/core/v3/**)",
+      "Read(//home/john/.m2/repository/io/swagger/**)",
+      "Read(//tmp/**)",
+      "Bash(unzip -l /home/john/.m2/repository/io/swagger/core/v3/swagger-annotations-jakarta/2.2.52/swagger-annotations-jakarta-2.2.52.jar)",
+      "Bash(unzip -o -q /home/john/.m2/repository/io/swagger/core/v3/swagger-annotations-jakarta/2.2.52/swagger-annotations-jakarta-2.2.52.jar 'io/swagger/v3/oas/annotations/responses/ApiResponse.class')",
+      "Bash(javap io/swagger/v3/oas/annotations/responses/ApiResponse.class)",
+      "Bash(./mvnw -q -o spring-boot:run > /tmp/loans-run.log 2>&1)",
+      "Bash(python3 -c ' *)"
+    ]
+  }
+}
