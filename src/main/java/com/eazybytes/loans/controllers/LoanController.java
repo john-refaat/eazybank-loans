@@ -1,10 +1,6 @@
 package com.eazybytes.loans.controllers;
 
-import com.eazybytes.loans.dto.LoanRequest;
-import com.eazybytes.loans.dto.LoanResponse;
-import com.eazybytes.loans.dto.ResponseDto;
-import com.eazybytes.loans.entity.Loan;
-import com.eazybytes.loans.exceptions.ResourceNotFoundException;
+import com.eazybytes.loans.dto.*;
 import com.eazybytes.loans.service.LoanService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -17,6 +13,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
@@ -25,6 +22,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Author: john
@@ -38,6 +37,11 @@ import java.net.URI;
 public class LoanController {
 
     private final LoanService loanService;
+    private final ContactInfo contactInfo;
+
+    @Value("${build.version}")
+    private String buildVersion;
+
 
     @Operation(
             summary = "Fetch loan details by loan number",
@@ -167,6 +171,32 @@ public class LoanController {
         log.info("LoanController.deleteLoan() method invoked with loanNumber");
         loanService.deleteLoanByLoanNumber(loanNumber);
     }
+
+
+    @Operation(summary = "Get build information", description = "Returns the build version of the application")
+    @ApiResponses(
+            @ApiResponse(responseCode = "200", description = "Build information retrieved successfully",
+                    content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
+                            schema = @Schema(implementation = BuildInfo.class)))
+    )
+    @GetMapping("/build-info")
+    @ResponseStatus(HttpStatus.OK)
+    public BuildInfo getBuildInfo() {
+        return new BuildInfo(buildVersion);
+    }
+
+    @Operation(summary = "Get contact information", description = "Returns contact information for the application")
+    @ApiResponses(
+            @ApiResponse(responseCode = "200", description = "Contact information retrieved successfully",
+                    content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
+                            schema = @Schema(implementation = ContactInfo.class)))
+    )
+    @GetMapping("/contact-info")
+    @ResponseStatus(HttpStatus.OK)
+    public ContactInfo getContactInfo() {
+        return contactInfo;
+    }
+
 
     /*@DeleteMapping
     public ResponseDto deleteLoanByPhoneNumber(@RequestParam String phoneNumber) {
